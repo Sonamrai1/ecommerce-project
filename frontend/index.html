@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>E-Commerce 💄 — Beauty Redefined</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --rose:#d4547a;--rose-d:#b03a60;--rose-l:#fdeef3;--rose-ll:#fff5f8;
+  --gold:#c8943c;--gold-l:#fdf3e3;
+  --dark:#1a1118;--dark2:#2e1f28;
+  --muted:#8a7080;--border:#f0dde5;
+  --cream:#fdf8fa;--white:#fff;
+  --success:#2d9e6b;--warning:#d4863c;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--dark);}
+h1,h2,h3,h4,h5{font-family:'Playfair Display',serif;}
+a{text-decoration:none;}
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-thumb{background:var(--rose);border-radius:10px;}
+
+/* NAVBAR */
+.navbar{background:#fff;border-bottom:1.5px solid var(--border);position:sticky;top:0;z-index:999;padding:.7rem 1.5rem;gap:.8rem;}
+.brand{font-family:'Playfair Display',serif;font-size:1.75rem;font-weight:700;color:var(--rose);cursor:pointer;letter-spacing:-.02em;}
+.brand span{color:var(--gold);}
+.nav-pill{font-size:.8rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--dark);padding:.38rem .9rem;border-radius:50px;transition:.2s;cursor:pointer;border:none;background:none;}
+.nav-pill:hover,.nav-pill.active{background:var(--rose-l);color:var(--rose);}
+.search-wrap{position:relative;}
+.search-wrap input{background:var(--cream);border:1.5px solid var(--border);border-radius:50px;padding:.42rem 1rem .42rem 2.3rem;font-size:.84rem;font-family:'DM Sans',sans-serif;width:200px;outline:none;transition:.25s;}
+.search-wrap input:focus{border-color:var(--rose);width:240px;background:#fff;}
+.si{position:absolute;left:.75rem;top:50%;transform:translateY(-50%);color:var(--muted);font-size:.88rem;}
+.icon-btn{width:40px;height:40px;border-radius:50%;border:none;background:none;font-size:1.1rem;color:var(--dark);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.2s;position:relative;}
+.icon-btn:hover{background:var(--rose-l);color:var(--rose);}
+.bdg{position:absolute;top:3px;right:3px;min-width:18px;height:18px;background:var(--rose);color:#fff;font-size:.6rem;border-radius:50px;display:flex;align-items:center;justify-content:center;font-weight:700;padding:0 4px;transition:.3s;}
+
+/* PAGES */
+.page{display:none;animation:pgIn .3s ease;}
+.page.active{display:block;}
+@keyframes pgIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* BTN */
+.btn-rose{background:var(--rose);color:#fff;border:none;padding:.58rem 1.5rem;border-radius:50px;font-family:'DM Sans',sans-serif;font-size:.84rem;font-weight:500;cursor:pointer;transition:.22s;display:inline-flex;align-items:center;gap:.4rem;}
+.btn-rose:hover{background:var(--rose-d);transform:translateY(-1px);box-shadow:0 6px 20px rgba(212,84,122,.3);}
+.btn-rose:disabled{opacity:.55;cursor:not-allowed;transform:none;}
+.btn-out{background:transparent;color:var(--rose);border:1.5px solid var(--rose);padding:.55rem 1.4rem;border-radius:50px;font-family:'DM Sans',sans-serif;font-size:.84rem;cursor:pointer;transition:.22s;}
+.btn-out:hover{background:var(--rose);color:#fff;}
+.btn-dark{background:var(--dark);color:#fff;border:none;padding:.58rem 1.5rem;border-radius:50px;font-family:'DM Sans',sans-serif;font-size:.84rem;cursor:pointer;transition:.22s;display:inline-flex;align-items:center;gap:.4rem;}
+.btn-dark:hover{background:var(--dark2);}
+
+/* HERO */
+.hero{min-height:87vh;background:linear-gradient(135deg,#fff5f8 0%,#fdf3e3 55%,#fff 100%);display:flex;align-items:center;overflow:hidden;position:relative;}
+.hero::after{content:'';position:absolute;right:-100px;top:-80px;width:550px;height:550px;background:radial-gradient(circle,rgba(212,84,122,.13) 0%,transparent 70%);border-radius:50%;}
+.hero-title{font-size:clamp(2.2rem,5vw,4.2rem);line-height:1.1;font-weight:700;}
+.hero-title em{color:var(--rose);font-style:italic;}
+.hero-sub{font-size:.97rem;color:var(--muted);line-height:1.75;max-width:440px;}
+.stat-card{background:#fff;border-radius:16px;padding:.9rem 1.2rem;box-shadow:0 6px 24px rgba(212,84,122,.1);}
+.stat-num{font-family:'Playfair Display',serif;font-size:1.75rem;font-weight:700;color:var(--rose);}
+.stat-lbl{font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);}
+.float-c{background:#fff;border-radius:16px;padding:.8rem 1.1rem;box-shadow:0 8px 28px rgba(0,0,0,.09);text-align:center;}
+@keyframes f1{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes f2{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+/* SECTION */
+.sec{padding:4.5rem 0;}
+.sec-tag{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:600;}
+.sec-title{font-size:clamp(1.6rem,3vw,2.5rem);}
+.divider{width:42px;height:2.5px;background:var(--rose);border-radius:4px;margin:.75rem 0 1.4rem;}
+
+/* CATEGORY */
+.cat-card{background:#fff;border:1.5px solid var(--border);border-radius:18px;padding:1.3rem 1rem;text-align:center;cursor:pointer;transition:.26s;}
+.cat-card:hover,.cat-card.act{border-color:var(--rose);background:var(--rose-l);transform:translateY(-4px);}
+.cat-icon{width:60px;height:60px;border-radius:50%;background:var(--rose-l);display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin:0 auto .7rem;transition:.2s;}
+.cat-card:hover .cat-icon,.cat-card.act .cat-icon{background:var(--rose);}
+.cat-lbl{font-size:.8rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;}
+
+/* PRODUCT CARD */
+.pc{background:#fff;border-radius:20px;border:1.5px solid var(--border);overflow:hidden;transition:.28s;height:100%;display:flex;flex-direction:column;}
+.pc:hover{transform:translateY(-6px);box-shadow:0 18px 48px rgba(212,84,122,.13);border-color:#f5c8d8;}
+.pc-img{position:relative;aspect-ratio:1;overflow:hidden;background:var(--rose-ll);}
+.pc-img img{width:100%;height:100%;object-fit:cover;transition:transform .4s;}
+.pc:hover .pc-img img{transform:scale(1.08);}
+.pc-badge{position:absolute;top:10px;left:10px;background:var(--rose);color:#fff;font-size:.63rem;padding:3px 9px;border-radius:50px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;}
+.pc-hot{background:var(--gold);}
+.wb{position:absolute;top:9px;right:9px;width:33px;height:33px;background:rgba(255,255,255,.92);border:none;border-radius:50%;font-size:.9rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.2s;box-shadow:0 2px 8px rgba(0,0,0,.09);}
+.wb:hover{transform:scale(1.15);}
+.pc-body{padding:1rem;flex:1;display:flex;flex-direction:column;}
+.pc-brand{font-size:.67rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:700;}
+.pc-name{font-family:'Playfair Display',serif;font-size:1rem;font-weight:600;line-height:1.25;margin:.2rem 0 .4rem;flex:1;}
+.pc-stars{color:#f0a500;font-size:.76rem;}
+.pc-rvw{font-size:.7rem;color:var(--muted);}
+.pc-price{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--rose);}
+.pc-old{font-size:.78rem;color:var(--muted);text-decoration:line-through;margin-right:.25rem;}
+.ac-btn{background:var(--dark);color:#fff;border:none;padding:.4rem .85rem;border-radius:50px;font-size:.76rem;font-weight:500;cursor:pointer;transition:.2s;display:flex;align-items:center;gap:.3rem;white-space:nowrap;}
+.ac-btn:hover{background:var(--rose);}
+.oos{background:#f5e8e8;color:#c0302f;border:none;padding:.4rem .85rem;border-radius:50px;font-size:.73rem;cursor:not-allowed;}
+
+/* OVERLAY */
+.ov{position:fixed;inset:0;background:rgba(26,17,24,.48);z-index:1040;opacity:0;pointer-events:none;transition:opacity .3s;backdrop-filter:blur(2px);}
+.ov.on{opacity:1;pointer-events:all;}
+
+/* SIDE PANEL */
+.side-panel{position:fixed;top:0;right:0;height:100vh;width:min(430px,100vw);background:#fff;z-index:1050;transform:translateX(110%);transition:transform .34s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;box-shadow:-6px 0 32px rgba(0,0,0,.1);}
+.side-panel.on{transform:none;}
+.sp-head{padding:1.2rem 1.4rem;border-bottom:1.5px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.sp-head h5{font-family:'Playfair Display',serif;font-size:1.35rem;}
+.cls-btn{background:none;border:none;font-size:1.25rem;cursor:pointer;color:var(--muted);width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:.2s;}
+.cls-btn:hover{background:var(--rose-l);color:var(--rose);}
+.sp-body{flex:1;overflow-y:auto;padding:1rem 1.2rem;}
+.sp-foot{padding:1.2rem 1.4rem;border-top:1.5px solid var(--border);}
+
+/* CART ITEM */
+.ci{display:flex;gap:.85rem;padding:.9rem 0;border-bottom:1px solid var(--border);}
+.ci-img{width:74px;height:74px;border-radius:13px;object-fit:cover;background:var(--rose-ll);flex-shrink:0;}
+.ci-name{font-family:'Playfair Display',serif;font-size:.95rem;font-weight:600;line-height:1.25;}
+.ci-price{color:var(--rose);font-weight:600;font-size:.88rem;margin:.18rem 0;}
+.qr{display:flex;align-items:center;gap:.45rem;}
+.qb{width:27px;height:27px;border:1.5px solid var(--border);background:#fff;border-radius:50%;cursor:pointer;font-size:.88rem;display:flex;align-items:center;justify-content:center;transition:.2s;}
+.qb:hover{border-color:var(--rose);color:var(--rose);}
+.qv{font-size:.88rem;font-weight:600;min-width:20px;text-align:center;}
+.rm{background:none;border:none;color:#ddd;cursor:pointer;font-size:.82rem;margin-left:.4rem;transition:.2s;}
+.rm:hover{color:#e05050;}
+
+/* CART SUMMARY */
+.csm{background:var(--cream);border-radius:14px;padding:.95rem;margin-bottom:.9rem;}
+.sr{display:flex;justify-content:space-between;font-size:.83rem;margin-bottom:.35rem;}
+.sr.tot{font-weight:700;font-size:.95rem;border-top:1px dashed var(--border);padding-top:.5rem;margin-top:.35rem;}
+.sr.tot .v{font-family:'Playfair Display',serif;font-size:1.25rem;color:var(--rose);}
+.ck-btn{width:100%;background:var(--rose);color:#fff;border:none;padding:.82rem;border-radius:50px;font-size:.88rem;font-weight:500;letter-spacing:.05em;cursor:pointer;transition:.25s;font-family:'DM Sans',sans-serif;}
+.ck-btn:hover{background:var(--rose-d);box-shadow:0 8px 24px rgba(212,84,122,.28);}
+.empty-s{text-align:center;padding:3.5rem 1rem;color:var(--muted);}
+.empty-s .ei{font-size:3.2rem;color:#f5c8d8;display:block;margin-bottom:.9rem;}
+
+/* FILTERS */
+.fbox{background:#fff;border:1.5px solid var(--border);border-radius:18px;padding:1.35rem;position:sticky;top:88px;}
+.ft{font-size:.69rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:.75rem;}
+.fo{display:flex;align-items:center;gap:.5rem;padding:.28rem 0;cursor:pointer;font-size:.86rem;}
+.fo input{accent-color:var(--rose);}
+.pi{width:100%;border:1.5px solid var(--border);border-radius:10px;padding:.42rem .7rem;font-size:.8rem;font-family:'DM Sans',sans-serif;outline:none;transition:.2s;}
+.pi:focus{border-color:var(--rose);}
+
+/* MODAL */
+.modal-content{border-radius:24px;border:none;}
+.modal-header{background:linear-gradient(135deg,var(--rose-l),var(--gold-l));border-radius:24px 24px 0 0;border-bottom:1.5px solid var(--border);}
+.modal-title{font-family:'Playfair Display',serif;color:var(--rose);font-size:1.45rem;}
+.form-label{font-size:.73rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.28rem;}
+.form-control,.form-select{border:1.5px solid var(--border);border-radius:12px;padding:.58rem 1rem;font-family:'DM Sans',sans-serif;font-size:.88rem;transition:.2s;}
+.form-control:focus,.form-select:focus{border-color:var(--rose);box-shadow:0 0 0 3px rgba(212,84,122,.11);outline:none;}
+.form-control.er{border-color:#e05050;}
+.ferr{font-size:.73rem;color:#e05050;margin-top:.18rem;display:none;}
+
+/* AUTH TABS */
+.at-btn{background:none;border:none;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600;padding:.48rem 1.4rem;border-radius:50px;cursor:pointer;transition:.2s;color:var(--muted);}
+.at-btn.active{background:var(--rose);color:#fff;}
+
+/* ORDER STATUS */
+.st-pill{padding:3px 13px;border-radius:50px;font-size:.68rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;display:inline-block;}
+.st-CONFIRMED,.st-PROCESSING{background:#e0f7e9;color:#1a7a3a;}
+.st-PENDING{background:#fff8e1;color:#b57e00;}
+.st-SHIPPED{background:#e3efff;color:#1255b0;}
+.st-DELIVERED{background:#e0f7e9;color:#1a7a3a;}
+.st-CANCELLED{background:#fde8e8;color:#a02020;}
+
+/* TOAST */
+.tw{position:fixed;bottom:1.4rem;right:1.4rem;z-index:9999;display:flex;flex-direction:column;gap:.45rem;pointer-events:none;}
+.gmt{background:var(--dark);color:#fff;padding:.7rem 1.2rem;border-radius:13px;font-size:.83rem;display:flex;align-items:center;gap:.55rem;animation:tIn .3s ease;min-width:250px;pointer-events:all;box-shadow:0 8px 24px rgba(0,0,0,.2);}
+.gmt.s{border-left:4px solid var(--success);}
+.gmt.e{border-left:4px solid #e05050;}
+.gmt.w{border-left:4px solid var(--warning);}
+@keyframes tIn{from{transform:translateX(110%);opacity:0}to{transform:none;opacity:1}}
+
+/* API STATUS */
+.api-status{font-size:.72rem;padding:3px 10px;border-radius:50px;font-weight:600;}
+.api-live{background:#e0f7e9;color:var(--success);}
+.api-demo{background:#fff8e1;color:var(--warning);}
+
+/* FOOTER */
+footer{background:var(--dark);color:rgba(255,255,255,.65);padding:3.5rem 0 1.5rem;}
+.fb{font-family:'Playfair Display',serif;font-size:1.85rem;color:#fff;}
+footer h6{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:.95rem;}
+footer a{color:rgba(255,255,255,.52);font-size:.84rem;display:block;margin-bottom:.33rem;transition:.2s;}
+footer a:hover{color:var(--rose);}
+.fd{border-color:rgba(255,255,255,.08);margin:1.8rem 0 1.2rem;}
+.sb{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.14);display:inline-flex;align-items:center;justify-content:center;color:rgba(255,255,255,.55);font-size:.98rem;transition:.2s;cursor:pointer;}
+.sb:hover{background:var(--rose);border-color:var(--rose);color:#fff;}
+
+/* DETAIL */
+.det-img{border-radius:20px;overflow:hidden;background:var(--rose-ll);aspect-ratio:1;}
+.det-img img{width:100%;height:100%;object-fit:cover;}
+
+/* LOADER */
+.loader{display:flex;justify-content:center;align-items:center;padding:3rem;gap:.5rem;}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--rose);animation:bounce .8s infinite;}
+.dot:nth-child(2){animation-delay:.15s;background:var(--gold);}
+.dot:nth-child(3){animation-delay:.3s;}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+
+@media(max-width:768px){.hero{min-height:auto;padding:3rem 0;}.sec{padding:3rem 0;}.search-wrap input{width:140px;}}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar d-flex align-items-center">
+  <span class="brand me-auto" onclick="showPage('home')">E-<span>Commerce</span></span>
+  <div class="d-none d-md-flex align-items-center gap-1 me-3">
+    <button class="nav-pill active" id="np-home"   onclick="showPage('home')">Home</button>
+    <button class="nav-pill"        id="np-shop"   onclick="showPage('shop')">Shop</button>
+    <button class="nav-pill"        id="np-orders" onclick="showPage('orders')">My Orders</button>
+  </div>
+  <div class="search-wrap me-2 d-none d-sm-block">
+    <i class="bi bi-search si"></i>
+    <input type="text" id="searchInp" placeholder="Search products…" oninput="liveSearch(this.value)"/>
+  </div>
+  <span class="api-status" id="apiStatus" style="margin-right:.5rem"></span>
+  <button class="icon-btn" onclick="openWishlist()" title="Wishlist"><i class="bi bi-heart"></i><span class="bdg" id="wBdg">0</span></button>
+  <button class="icon-btn" onclick="openCart()"     title="Cart">   <i class="bi bi-bag"></i><span class="bdg" id="cBdg">0</span></button>
+  <button class="icon-btn" onclick="openAuth()"     id="userBtn" title="Account"><i class="bi bi-person-circle" id="uIcon"></i></button>
+</nav>
+
+<div class="ov" id="ov" onclick="closeAll()"></div>
+<div class="tw" id="tw"></div>
+
+<!-- ═══════════ HOME ═══════════ -->
+<div class="page active" id="page-home">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container position-relative">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+          <p class="sec-tag mb-3">✨ New Collection 2024</p>
+          <h1 class="hero-title mb-4">Shop Everything<br/><em>you love</em> ✨</h1>
+          <p class="hero-sub mb-5">Thousands of products across all categories. Quality products at best prices, delivered to your door.</p>
+          <div class="d-flex gap-3 flex-wrap mb-5">
+            <button class="btn-rose" onclick="showPage('shop')"><i class="bi bi-bag"></i> Shop Now</button>
+            <button class="btn-out" onclick="document.getElementById('bestsec').scrollIntoView({behavior:'smooth'})">Bestsellers ↓</button>
+          </div>
+          <div class="d-flex gap-3 flex-wrap">
+            <div class="stat-card"><div class="stat-num">200+</div><div class="stat-lbl">Products</div></div>
+            <div class="stat-card"><div class="stat-num">50K+</div><div class="stat-lbl">Customers</div></div>
+            <div class="stat-card"><div class="stat-num">4.8 ★</div><div class="stat-lbl">Avg Rating</div></div>
+          </div>
+        </div>
+        <div class="col-lg-6 d-none d-lg-flex justify-content-center">
+          <div style="position:relative;width:400px;height:400px">
+            <div style="position:absolute;inset:0;background:radial-gradient(circle,rgba(212,84,122,.15) 0%,transparent 70%);border-radius:50%"></div>
+            <div class="float-c" style="position:absolute;top:20px;right:30px;animation:f1 3s ease-in-out infinite">
+              <div style="font-size:2rem">💋</div>
+              <div style="font-family:'Playfair Display',serif;color:var(--rose);font-weight:600;font-size:.95rem">Velvet Rose</div>
+              <div style="font-size:.7rem;color:var(--muted)">₹499 · Lipstick</div>
+            </div>
+            <div class="float-c" style="position:absolute;bottom:50px;left:5px;animation:f2 3.5s ease-in-out infinite">
+              <div style="font-size:2rem">✨</div>
+              <div style="font-family:'Playfair Display',serif;color:var(--gold);font-weight:600;font-size:.95rem">Rose Gold</div>
+              <div style="font-size:.7rem;color:var(--muted)">Highlighter</div>
+            </div>
+            <div class="float-c" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:150px">
+              <div style="font-size:3rem;text-align:center">💄</div>
+              <div style="font-family:'Playfair Display',serif;font-size:1.1rem;text-align:center;color:var(--rose);font-weight:700">Shop</div>
+            </div>
+            <div class="float-c" style="position:absolute;bottom:110px;right:0;animation:f1 4s ease-in-out infinite">
+              <div style="font-size:1.6rem">👁️</div>
+              <div style="font-family:'Playfair Display',serif;font-size:.85rem;font-weight:600">Smokey Palette</div>
+              <div style="color:var(--success);font-size:.73rem;font-weight:600">★ 4.9 · Best Seller</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="sec" style="background:#fff;padding:3rem 0">
+    <div class="container">
+      <div class="text-center mb-4">
+        <p class="sec-tag">Browse By</p>
+        <h2 class="sec-title">Shop by Category</h2>
+        <div class="divider mx-auto"></div>
+      </div>
+      <div class="row g-3 justify-content-center" id="homeCats">
+        <div class="loader"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BESTSELLERS -->
+  <section class="sec" id="bestsec">
+    <div class="container">
+      <div class="d-flex align-items-end justify-content-between mb-4">
+        <div><p class="sec-tag">Top Picks</p><h2 class="sec-title">Bestsellers</h2><div class="divider" style="margin-bottom:0"></div></div>
+        <button class="btn-out" onclick="showPage('shop')">View All →</button>
+      </div>
+      <div class="row g-4" id="homeGrid">
+        <div class="loader"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROMO -->
+  <section style="background:linear-gradient(135deg,var(--rose-d),#8b2252);padding:4rem 0;text-align:center;color:#fff">
+    <div class="container">
+      <p style="font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;opacity:.8;margin-bottom:.5rem">🎀 Limited Offer</p>
+      <h2 style="font-family:'Playfair Display',serif;font-size:2.5rem;margin-bottom:.8rem">Free Shipping on ₹799+</h2>
+      <p style="opacity:.85;margin-bottom:1.8rem">Use code <strong style="background:rgba(255,255,255,.18);padding:3px 12px;border-radius:6px">SAVE20</strong> for 20% off first order</p>
+      <button class="btn-out" style="border-color:#fff;color:#fff;padding:.65rem 2rem" onclick="showPage('shop')">Shop Now</button>
+    </div>
+  </section>
+
+  <!-- TOP RATED -->
+  <section class="sec" style="background:#fff">
+    <div class="container">
+      <div class="text-center mb-4">
+        <p class="sec-tag">Community Loves</p>
+        <h2 class="sec-title">Top Rated</h2>
+        <div class="divider mx-auto"></div>
+      </div>
+      <div class="row g-4" id="topGrid"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════════ SHOP ═══════════ -->
+<div class="page" id="page-shop">
+  <div class="container" style="padding-top:2.5rem;padding-bottom:4rem">
+    <div class="row g-4">
+      <!-- Filters -->
+      <div class="col-lg-3 d-none d-lg-block">
+        <div class="fbox">
+          <h5 style="font-size:1.15rem;margin-bottom:1.15rem">🔍 Filters</h5>
+          <div class="mb-4">
+            <div class="ft">Category</div>
+            <div id="fCats"></div>
+          </div>
+          <div class="mb-4">
+            <div class="ft">Brand</div>
+            <div id="fBrands"></div>
+          </div>
+          <div class="mb-4">
+            <div class="ft">Price Range</div>
+            <div class="d-flex gap-2 mt-1">
+              <input type="number" class="pi" id="minP" placeholder="Min ₹"/>
+              <input type="number" class="pi" id="maxP" placeholder="Max ₹"/>
+            </div>
+            <button class="btn-rose mt-2" style="padding:.38rem 1rem;font-size:.76rem" onclick="applyPrice()">Apply</button>
+          </div>
+          <div class="mb-4">
+            <div class="ft">Rating</div>
+            <label class="fo"><input type="checkbox" id="r4" onchange="applyF()"/> 4★ &amp; above</label>
+            <label class="fo"><input type="checkbox" id="r3" onchange="applyF()"/> 3★ &amp; above</label>
+          </div>
+          <button class="btn-out w-100" style="font-size:.78rem" onclick="clearF()">Clear All Filters</button>
+        </div>
+      </div>
+      <!-- Products -->
+      <div class="col-lg-9">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
+          <div>
+            <h2 style="font-size:1.85rem" id="shopTitle">All Products</h2>
+            <p style="font-size:.8rem;color:var(--muted)" id="pCount"></p>
+          </div>
+          <div class="d-flex gap-2 align-items-center flex-wrap">
+            <div class="d-sm-none search-wrap"><i class="bi bi-search si"></i><input type="text" placeholder="Search…" oninput="liveSearch(this.value)" style="width:130px"/></div>
+            <select class="form-select" id="sortSel" onchange="applyF()" style="width:165px;font-size:.83rem">
+              <option value="">Sort: Default</option>
+              <option value="pa">Price: Low → High</option>
+              <option value="pd">Price: High → Low</option>
+              <option value="rat">Top Rated</option>
+              <option value="pop">Most Popular</option>
+            </select>
+          </div>
+        </div>
+        <!-- Mobile cat chips -->
+        <div class="d-flex gap-2 flex-wrap mb-3 d-lg-none" id="mChips"></div>
+        <div class="row g-4" id="shopGrid"></div>
+        <div id="noRes" style="display:none" class="text-center py-5">
+          <div style="font-size:3rem;margin-bottom:.8rem">🔍</div>
+          <h5>No products found</h5>
+          <p style="color:var(--muted);font-size:.88rem">Try different filters or search terms</p>
+          <button class="btn-rose mt-2" onclick="clearF()">Clear Filters</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ DETAIL ═══════════ -->
+<div class="page" id="page-detail">
+  <div class="container" style="padding-top:2.5rem;padding-bottom:4rem">
+    <button class="btn-out mb-4" onclick="goBack()" style="font-size:.8rem"><i class="bi bi-arrow-left"></i> Back</button>
+    <div class="row g-5" id="detailContent"></div>
+    <div class="mt-5">
+      <h3 style="font-size:1.6rem;margin-bottom:1.4rem">You may also like</h3>
+      <div class="row g-4" id="relGrid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ ORDERS ═══════════ -->
+<div class="page" id="page-orders">
+  <div class="container" style="padding-top:2.5rem;padding-bottom:4rem;max-width:860px">
+    <div class="mb-4">
+      <p class="sec-tag">Track Your Purchases</p>
+      <h2 class="sec-title">My Orders</h2>
+      <div class="divider"></div>
+    </div>
+    <div id="ordersList"></div>
+  </div>
+</div>
+
+<!-- CART SIDEBAR -->
+<div class="side-panel" id="cartSide">
+  <div class="sp-head">
+    <h5><i class="bi bi-bag" style="color:var(--rose)"></i> Shopping Bag</h5>
+    <button class="cls-btn" onclick="closeAll()"><i class="bi bi-x-lg"></i></button>
+  </div>
+  <div class="sp-body" id="cartBody"></div>
+  <div class="sp-foot" id="cartFoot"></div>
+</div>
+
+<!-- WISHLIST SIDEBAR -->
+<div class="side-panel" id="wishSide">
+  <div class="sp-head">
+    <h5><i class="bi bi-heart" style="color:var(--rose)"></i> Wishlist</h5>
+    <button class="cls-btn" onclick="closeAll()"><i class="bi bi-x-lg"></i></button>
+  </div>
+  <div class="sp-body" id="wishBody"></div>
+</div>
+
+<!-- AUTH MODAL -->
+<div class="modal fade" id="authModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered" style="max-width:430px">
+    <div class="modal-content">
+      <div class="modal-header px-4 py-3">
+        <h5 class="modal-title">Welcome to E-Commerce 🛍️</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body px-4 pb-4 pt-3">
+        <div class="d-flex gap-2 justify-content-center mb-4">
+          <button class="at-btn active" id="tl" onclick="switchTab('l')">Login</button>
+          <button class="at-btn" id="tr" onclick="switchTab('r')">Register</button>
+        </div>
+        <!-- LOGIN -->
+        <div id="fl">
+          <div class="mb-3">
+            <label class="form-label">Email Address</label>
+            <input class="form-control" id="le" type="email" placeholder="priya@example.com"/>
+            <div class="ferr" id="le-e">Enter a valid email</div>
+          </div>
+          <div class="mb-4">
+            <label class="form-label">Password</label>
+            <div style="position:relative">
+              <input class="form-control" id="lp" type="password" placeholder="Your password"/>
+              <i class="bi bi-eye" id="lp-eye" onclick="togglePwd('lp','lp-eye')" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);cursor:pointer;color:var(--muted)"></i>
+            </div>
+            <div class="ferr" id="lp-e">Password required</div>
+          </div>
+          <button class="btn-rose w-100" id="loginBtn" onclick="doLogin()"><i class="bi bi-box-arrow-in-right"></i> Login</button>
+          <p style="text-align:center;font-size:.8rem;color:var(--muted);margin-top:1rem">
+            New here? <a href="#" onclick="switchTab('r')" style="color:var(--rose);font-weight:600">Create account</a>
+          </p>
+        </div>
+        <!-- REGISTER -->
+        <div id="fr" style="display:none">
+          <div class="mb-3">
+            <label class="form-label">Full Name</label>
+            <input class="form-control" id="rn" placeholder="Priya Sharma"/>
+            <div class="ferr" id="rn-e">Name required (min 2 chars)</div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Email Address</label>
+            <input class="form-control" id="re" type="email" placeholder="priya@example.com"/>
+            <div class="ferr" id="re-e">Enter a valid email</div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Phone Number</label>
+            <input class="form-control" id="rph" type="tel" placeholder="9876543210" maxlength="10"/>
+            <div class="ferr" id="rph-e">Enter valid 10-digit number</div>
+          </div>
+          <div class="mb-4">
+            <label class="form-label">Password</label>
+            <div style="position:relative">
+              <input class="form-control" id="rp" type="password" placeholder="Min 6 characters"/>
+              <i class="bi bi-eye" id="rp-eye" onclick="togglePwd('rp','rp-eye')" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);cursor:pointer;color:var(--muted)"></i>
+            </div>
+            <div class="ferr" id="rp-e">Min 6 characters required</div>
+          </div>
+          <button class="btn-rose w-100" id="regBtn" onclick="doRegister()"><i class="bi bi-person-plus"></i> Create Account</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal fade" id="coModal" tabindex="-1">
+  <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header px-4">
+        <h5 class="modal-title"><i class="bi bi-truck" style="color:var(--rose)"></i> Checkout</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body px-4 py-3">
+        <div class="row g-4">
+          <!-- Delivery -->
+          <div class="col-lg-7">
+            <h6 style="font-size:1.1rem;margin-bottom:1rem">📍 Delivery Details</h6>
+            <div class="row g-3">
+              <div class="col-sm-6">
+                <label class="form-label">Full Name *</label>
+                <input class="form-control" id="sn" placeholder="Priya Sharma"/>
+                <div class="ferr" id="sn-e">Name required</div>
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label">Phone Number *</label>
+                <input class="form-control" id="sp" type="tel" placeholder="9876543210" maxlength="10"/>
+                <div class="ferr" id="sp-e">10-digit phone required</div>
+              </div>
+              <div class="col-12">
+                <label class="form-label">Full Address *</label>
+                <input class="form-control" id="sa" placeholder="House no, Street, Area"/>
+                <div class="ferr" id="sa-e">Address required</div>
+              </div>
+              <div class="col-sm-4">
+                <label class="form-label">City *</label>
+                <input class="form-control" id="sc" placeholder="Mumbai"/>
+                <div class="ferr" id="sc-e">City required</div>
+              </div>
+              <div class="col-sm-4">
+                <label class="form-label">State</label>
+                <select class="form-select" id="ss">
+                  <option>Maharashtra</option><option>Delhi</option><option>Karnataka</option>
+                  <option>Tamil Nadu</option><option>Uttar Pradesh</option><option>Gujarat</option>
+                  <option>Rajasthan</option><option>West Bengal</option><option>Other</option>
+                </select>
+              </div>
+              <div class="col-sm-4">
+                <label class="form-label">Pincode *</label>
+                <input class="form-control" id="sk" placeholder="400001" maxlength="6"/>
+                <div class="ferr" id="sk-e">6-digit pincode required</div>
+              </div>
+            </div>
+            <h6 style="font-size:1.1rem;margin:1.5rem 0 1rem">💳 Payment Method</h6>
+            <div class="row g-2">
+              <div class="col-6"><label class="pay-opt d-flex align-items-center gap-2 p-3" style="border:1.5px solid var(--border);border-radius:13px;cursor:pointer;transition:.2s"><input type="radio" name="pay" value="CASH_ON_DELIVERY" checked onchange="updPayBtn()"/> 💵 Cash on Delivery</label></div>
+              <div class="col-6"><label class="pay-opt d-flex align-items-center gap-2 p-3" style="border:1.5px solid var(--border);border-radius:13px;cursor:pointer"><input type="radio" name="pay" value="UPI" onchange="updPayBtn()"/> 📱 UPI / GPay</label></div>
+              <div class="col-6"><label class="pay-opt d-flex align-items-center gap-2 p-3" style="border:1.5px solid var(--border);border-radius:13px;cursor:pointer"><input type="radio" name="pay" value="CREDIT_CARD" onchange="updPayBtn()"/> 💳 Credit/Debit Card</label></div>
+              <div class="col-6"><label class="pay-opt d-flex align-items-center gap-2 p-3" style="border:1.5px solid var(--border);border-radius:13px;cursor:pointer"><input type="radio" name="pay" value="NET_BANKING" onchange="updPayBtn()"/> 🏦 Net Banking</label></div>
+            </div>
+          </div>
+          <!-- Summary -->
+          <div class="col-lg-5">
+            <div style="background:var(--cream);border-radius:18px;padding:1.4rem;border:1.5px solid var(--border)">
+              <h6 style="font-size:1.1rem;margin-bottom:1rem">🛍️ Order Summary</h6>
+              <div id="coItems" style="max-height:220px;overflow-y:auto"></div>
+              <div style="border-top:1.5px dashed var(--border);margin-top:1rem;padding-top:1rem">
+                <div class="sr"><span>Subtotal</span><span id="coSub"></span></div>
+                <div class="sr"><span>Delivery</span><span style="color:var(--success)">FREE 🎉</span></div>
+                <div class="sr tot"><span>Total</span><span class="v" id="coTot"></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer border-0 px-4 pb-4">
+        <button class="btn-rose w-100" id="placeBtn" style="padding:.82rem;font-size:.92rem" onclick="placeOrder()">
+          <i class="bi bi-check2-circle"></i> Place Order — Cash on Delivery
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SUCCESS MODAL -->
+<div class="modal fade" id="okModal" tabindex="-1" data-bs-backdrop="static">
+  <div class="modal-dialog modal-dialog-centered" style="max-width:450px">
+    <div class="modal-content">
+      <div class="modal-body p-4 text-center">
+        <div style="width:80px;height:80px;background:#e0f7e9;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2.2rem;margin:0 auto 1.2rem">✅</div>
+        <h3 style="color:var(--success);margin-bottom:.5rem">Order Placed!</h3>
+        <p style="color:var(--muted);font-size:.88rem;margin-bottom:1.5rem">Your order is confirmed and will be delivered soon 🎀</p>
+        <div style="background:var(--cream);border-radius:13px;padding:1rem 1.4rem;border:1.5px dashed var(--border);margin-bottom:.8rem">
+          <div style="font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.3rem">Tracking ID</div>
+          <div style="font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:700;color:var(--rose)" id="trkId">—</div>
+        </div>
+        <div style="background:var(--cream);border-radius:13px;padding:1rem 1.4rem;border:1.5px dashed var(--border);margin-bottom:1.5rem">
+          <div style="font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.3rem">Expected Delivery</div>
+          <div style="font-weight:600" id="dlvDate">—</div>
+        </div>
+        <div class="d-flex gap-2">
+          <button class="btn-rose flex-fill" onclick="gotoOrders()"><i class="bi bi-box-seam"></i> Track Order</button>
+          <button class="btn-out flex-fill" onclick="contShop()"><i class="bi bi-bag"></i> Shop More</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="fb mb-2">E-<span style="color:var(--gold)">Commerce</span></div>
+        <p style="font-size:.84rem;line-height:1.75;max-width:270px">Premium beauty for every woman. Crafted with love, delivered with care.</p>
+        <div class="d-flex gap-2 mt-3">
+          <span class="sb"><i class="bi bi-instagram"></i></span>
+          <span class="sb"><i class="bi bi-facebook"></i></span>
+          <span class="sb"><i class="bi bi-twitter-x"></i></span>
+          <span class="sb"><i class="bi bi-youtube"></i></span>
+        </div>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h6>Shop</h6>
+        <a href="#" onclick="goShopCat('Lips')">Lips</a>
+        <a href="#" onclick="goShopCat('Eyes')">Eyes</a>
+        <a href="#" onclick="goShopCat('Face')">Face</a>
+        <a href="#" onclick="clearF();showPage('shop')">All Products</a>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h6>Help</h6>
+        <a href="#" onclick="showPage('orders')">Track Order</a>
+        <a href="#">Returns Policy</a>
+        <a href="#">FAQ</a>
+        <a href="#">Contact Us</a>
+      </div>
+      <div class="col-lg-4">
+        <h6>Newsletter</h6>
+        <p style="font-size:.82rem;margin-bottom:.8rem">Get beauty tips &amp; exclusive deals</p>
+        <div class="d-flex gap-2">
+          <input type="email" id="nlEmail" placeholder="your@email.com" style="flex:1;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);border-radius:50px;padding:.48rem 1rem;color:#fff;font-size:.82rem;outline:none"/>
+          <button class="btn-rose" style="padding:.48rem 1.1rem;font-size:.78rem" onclick="subscribe()">Join</button>
+        </div>
+      </div>
+    </div>
+    <hr class="fd"/>
+    <div class="d-flex flex-wrap justify-content-between gap-2" style="font-size:.74rem;opacity:.4">
+      <span>© 2024 E-Commerce. All rights reserved.</span>
+      <span>Made with 💋 in India</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+/* ════════════════════════════════════════════════
+   E-COMMERCE — Complete Frontend App
+   ✅ API Mode  : connects to Spring Boot :8080
+   ✅ Demo Mode : works offline with localStorage
+════════════════════════════════════════════════ */
+
+const API = 'http://localhost:8080/api';
+let apiMode = false; // will be set after ping
+
+/* ───── LOCAL DEMO DATA ───── */
+const DEMO_PRODUCTS = [
+  {id:1, name:'Premium Face Serum',      brand:'TopBrand',  category:'Lips', price:499,  oldPrice:699,  rating:4.8,reviewCount:245,stockQuantity:50, hot:true,  imageUrl:'https://images.unsplash.com/photo-1586495777744-4e6232bf5d17?w=400&h=400&fit=crop&auto=format', description:'Long-lasting matte lipstick in deep rose. 8-hour wear formula with vitamin E. Cruelty-free & dermatologist tested.'},
+  {id:2, name:'HD Foundation SPF 30',       brand:'TopBrand',  category:'Face', price:1299, oldPrice:1699, rating:4.6,reviewCount:189,stockQuantity:30, hot:false, imageUrl:'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=400&h=400&fit=crop&auto=format', description:'Full coverage foundation with SPF 30. Suitable for all skin tones. 24-hour stay formula, no transfer.'},
+  {id:3, name:'Smokey Eye Palette',         brand:'GlowPro',     category:'Eyes', price:899,  oldPrice:1199, rating:4.9,reviewCount:312,stockQuantity:40, hot:true,  imageUrl:'https://images.unsplash.com/photo-1512207736890-6ffed8a84e8d?w=400&h=400&fit=crop&auto=format', description:'12 highly pigmented shades — nude to dramatic. Perfect day to night. Talc-free formula.'},
+  {id:4, name:'Waterproof Kajal',           brand:'KajalQueen',  category:'Eyes', price:249,  oldPrice:299,  rating:4.7,reviewCount:567,stockQuantity:100,hot:false, imageUrl:'https://images.unsplash.com/photo-1594737625785-a6cbdabd333c?w=400&h=400&fit=crop&auto=format', description:'Intense black kajal, stays all day. Smudge-proof, waterproof. Dermatologist tested & safe for sensitive eyes.'},
+  {id:5, name:'Rose Gold Highlighter',      brand:'GlowPro',     category:'Face', price:699,  oldPrice:899,  rating:4.5,reviewCount:178,stockQuantity:60, hot:false, imageUrl:'https://images.unsplash.com/photo-1607748862156-7c548e7e98f4?w=400&h=400&fit=crop&auto=format', description:'Buildable rose gold glow for cheekbones, brow bone and cupids bow. Ultra fine milled formula.'},
+  {id:6, name:'Skin Glow Kit (4pc)',   brand:'TopBrand',  category:'Lips', price:599,  oldPrice:799,  rating:4.4,reviewCount:134,stockQuantity:45, hot:false, imageUrl:'https://images.unsplash.com/photo-1570194065650-d99fb4bedf0a?w=400&h=400&fit=crop&auto=format', description:'Set of 4 stunning nude lip glosses with vitamin E. Non-sticky plumping formula.'},
+  {id:7, name:'Hydrating Blush Stick',      brand:'BlushBeauty', category:'Face', price:449,  oldPrice:599,  rating:4.6,reviewCount:223,stockQuantity:55, hot:true,  imageUrl:'https://images.unsplash.com/photo-1625093743566-859a9a3a4db3?w=400&h=400&fit=crop&auto=format', description:'Cream-to-powder blush stick in peachy pink. Easy to blend, long lasting all-day wear.'},
+  {id:8, name:'Volume Mascara',             brand:'LashLux',     category:'Eyes', price:399,  oldPrice:499,  rating:4.8,reviewCount:445,stockQuantity:70, hot:false, imageUrl:'https://images.unsplash.com/photo-1560807707-8cc77767d783?w=400&h=400&fit=crop&auto=format', description:'Extreme volume mascara with precision curved brush. Lengthening & thickening in one step.'},
+  {id:9, name:'Oil Control Powder', brand:'TopBrand',  category:'Face', price:749,  oldPrice:999,  rating:4.5,reviewCount:156,stockQuantity:35, hot:false, imageUrl:'https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=400&h=400&fit=crop&auto=format', description:'Ultra-fine translucent setting powder. Blurs pores, sets foundation for flawless all-day finish.'},
+  {id:10,name:'Precision Liquid Eyeliner',  brand:'KajalQueen',  category:'Eyes', price:299,  oldPrice:399,  rating:4.7,reviewCount:389,stockQuantity:85, hot:false, imageUrl:'https://images.unsplash.com/photo-1583241800698-e8ab01830a07?w=400&h=400&fit=crop&auto=format', description:'Ultra-precision tip liquid eyeliner. Waterproof, fade-proof 48-hour wear formula.'},
+  {id:11,name:'Contour & Highlight Kit',   brand:'GlowPro',     category:'Face', price:999,  oldPrice:1299, rating:4.6,reviewCount:201,stockQuantity:25, hot:true,  imageUrl:'https://images.unsplash.com/photo-1614159602771-9ea5c80c1d49?w=400&h=400&fit=crop&auto=format', description:'3-shade contour and highlight kit. Sculpt, define and glow. Suitable for all skin tones.'},
+  {id:12,name:'Lip Liner Set (6 Shades)',  brand:'BlushBeauty', category:'Lips', price:449,  oldPrice:599,  rating:4.3,reviewCount:98, stockQuantity:60, hot:false, imageUrl:'https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=400&h=400&fit=crop&auto=format', description:'Rich pigment lip liners in 6 beautiful shades — from nude to bold red.'},
+  {id:13,name:'Glitter Eye Palette',       brand:'LashLux',     category:'Eyes', price:1199, oldPrice:1499, rating:4.7,reviewCount:289,stockQuantity:30, hot:true,  imageUrl:'https://images.unsplash.com/photo-1512207736890-6ffed8a84e8d?w=400&h=400&fit=crop&auto=format', description:'18 dazzling glitter & shimmer shades. Perfect for parties and festivals.'},
+  {id:14,name:'Daily Moisturizer SPF 20', brand:'TopBrand',  category:'Face', price:849,  oldPrice:1099, rating:4.5,reviewCount:167,stockQuantity:40, hot:false, imageUrl:'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=400&h=400&fit=crop&auto=format', description:'Lightweight tinted moisturizer with SPF 20. Natural coverage with all-day hydration.'},
+  {id:15,name:'Matte Lip Color',     brand:'TopBrand',  category:'Lips', price:349,  oldPrice:449,  rating:4.6,reviewCount:423,stockQuantity:75, hot:false, imageUrl:'https://images.unsplash.com/photo-1586495777744-4e6232bf5d17?w=400&h=400&fit=crop&auto=format', description:'Ultra-matte liquid lipstick. Full-coverage in one swipe. Transfer-proof 12-hour formula.'},
+  {id:16,name:'Eyebrow Pencil Duo',        brand:'KajalQueen',  category:'Eyes', price:199,  oldPrice:249,  rating:4.4,reviewCount:312,stockQuantity:80, hot:false, imageUrl:'https://images.unsplash.com/photo-1583241800698-e8ab01830a07?w=400&h=400&fit=crop&auto=format', description:'Dual-ended eyebrow pencil with spoolie. Fill, define and shape brows effortlessly.'},
+];
+
+/* ───── STATE ───── */
+let products = [];
+let filtered  = [];
+let cart      = JSON.parse(localStorage.getItem('ec_cart')   || '[]');
+let wishlist  = JSON.parse(localStorage.getItem('ec_wish')   || '[]');
+let orders    = JSON.parse(localStorage.getItem('ec_orders') || '[]');
+let user      = JSON.parse(localStorage.getItem('ec_user')   || 'null');
+let activeF   = {cat:'All', brand:'All', minP:0, maxP:Infinity, search:'', sort:''};
+let prevPage  = 'home';
+
+/* ───── HELPERS ───── */
+const fmt  = n => '₹' + Number(n).toLocaleString('en-IN');
+const strs = r => '★'.repeat(Math.round(r)) + '☆'.repeat(5-Math.round(r));
+const disc = (p,o) => Math.round((1 - p/o) * 100);
+function v(id,ok,eid){const e=document.getElementById(id),er=document.getElementById(eid);if(!ok){e.classList.add('er');er.style.display='block';return false;}e.classList.remove('er');er.style.display='none';return true;}
+function fmtDate(ds){return new Date(ds).toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});}
+
+/* ───── API PING ───── */
+async function pingAPI(){
+  try{
+    const r = await fetch(`${API}/products`,{signal:AbortSignal.timeout(2500)});
+    if(r.ok){ apiMode=true; products=await r.json(); }
+    else throw new Error();
+  } catch {
+    apiMode=false; products=[...DEMO_PRODUCTS];
+  }
+  // Add oldPrice to API products if missing
+  products = products.map(p=>({...p, oldPrice: p.oldPrice || Math.round(p.price*1.35)}));
+  const el=document.getElementById('apiStatus');
+  el.className='api-status '+(apiMode?'api-live':'api-demo');
+  el.textContent = apiMode ? '🟢 Live API' : '🟡 Demo Mode';
+  filtered=[...products];
+  renderAll();
+}
+
+/* ───── RENDER ALL ───── */
+function renderAll(){
+  renderHomeCats();
+  renderHomeGrid();
+  renderTopGrid();
+  applyF();
+}
+
+/* ───── PRODUCT CARD ───── */
+function PC(p){
+  const inW = wishlist.includes(p.id);
+  const d   = disc(p.price, p.oldPrice||p.price);
+  return `
+  <div class="col-6 col-md-4">
+    <div class="pc h-100" onclick="openDetail(${p.id})" style="cursor:pointer">
+      <div class="pc-img">
+        <img src="${p.imageUrl}" alt="${p.name}" loading="lazy"
+             onerror="this.src='https://via.placeholder.com/400x400/fdeef3/d4547a?text=${encodeURIComponent(p.name)}'"/>
+        <span class="pc-badge ${p.hot?'pc-hot':''}">${p.hot?'🔥 Hot':p.category}</span>
+        <button class="wb" onclick="event.stopPropagation();toggleWish(${p.id},this)" title="Wishlist">${inW?'❤️':'🤍'}</button>
+      </div>
+      <div class="pc-body">
+        <div class="pc-brand">${p.brand}</div>
+        <div class="pc-name">${p.name}</div>
+        <div class="d-flex align-items-center gap-1 mb-2">
+          <span class="pc-stars">${strs(p.rating)}</span>
+          <span class="pc-rvw">(${p.reviewCount})</span>
+        </div>
+        <div class="d-flex align-items-center justify-content-between">
+          <div>
+            ${d>0?`<span class="pc-old">${fmt(p.oldPrice)}</span>`:''}
+            <span class="pc-price">${fmt(p.price)}</span>
+            ${d>0?`<span style="font-size:.62rem;background:#e0f7e9;color:var(--success);padding:2px 6px;border-radius:5px;font-weight:700;margin-left:3px">${d}% off</span>`:''}
+          </div>
+          ${p.stockQuantity>0
+            ?`<button class="ac-btn" onclick="event.stopPropagation();addCart(${p.id})"><i class="bi bi-bag-plus"></i>Add</button>`
+            :`<span class="oos">Out of Stock</span>`}
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ───── HOME ───── */
+const CAT_I = {All:'🌸',Lips:'💋',Eyes:'👁️',Face:'✨',Nails:'💅',Skincare:'🧴'};
+function renderHomeCats(){
+  const cats = ['All',...new Set(products.map(p=>p.category))];
+  document.getElementById('homeCats').innerHTML = cats.map(c=>`
+    <div class="col-4 col-sm-3 col-md-2">
+      <div class="cat-card ${c===activeF.cat?'act':''}" onclick="goShopCat('${c}')">
+        <div class="cat-icon">${CAT_I[c]||'💄'}</div>
+        <div class="cat-lbl">${c}</div>
+      </div>
+    </div>`).join('');
+}
+function renderHomeGrid(){
+  const top8=[...products].sort((a,b)=>b.reviewCount-a.reviewCount).slice(0,8);
+  document.getElementById('homeGrid').innerHTML = top8.map(PC).join('');
+}
+function renderTopGrid(){
+  const top4=[...products].sort((a,b)=>b.rating-a.rating).slice(0,4);
+  document.getElementById('topGrid').innerHTML = top4.map(PC).join('');
+}
+function goShopCat(c){activeF.cat=c;showPage('shop');}
+
+/* ───── SHOP / FILTERS ───── */
+function applyF(){
+  const sort=document.getElementById('sortSel')?.value||'';
+  const r4=document.getElementById('r4')?.checked;
+  const r3=document.getElementById('r3')?.checked;
+
+  filtered=products.filter(p=>{
+    if(activeF.cat!=='All' && p.category!==activeF.cat) return false;
+    if(activeF.brand!=='All' && p.brand!==activeF.brand) return false;
+    if(p.price<activeF.minP || p.price>activeF.maxP) return false;
+    if(r4 && p.rating<4) return false;
+    if(r3 && !r4 && p.rating<3) return false;
+    if(activeF.search){
+      const q=activeF.search.toLowerCase();
+      if(!p.name.toLowerCase().includes(q)&&!p.brand.toLowerCase().includes(q)&&!p.category.toLowerCase().includes(q)) return false;
+    }
+    return true;
+  });
+
+  if(sort==='pa') filtered.sort((a,b)=>a.price-b.price);
+  else if(sort==='pd') filtered.sort((a,b)=>b.price-a.price);
+  else if(sort==='rat') filtered.sort((a,b)=>b.rating-a.rating);
+  else if(sort==='pop') filtered.sort((a,b)=>b.reviewCount-a.reviewCount);
+
+  const grid=document.getElementById('shopGrid');
+  const noR=document.getElementById('noRes');
+  const cnt=document.getElementById('pCount');
+  if(grid) grid.innerHTML=filtered.length?filtered.map(PC).join(''):'' ;
+  if(noR) noR.style.display=filtered.length?'none':'block';
+  if(cnt) cnt.textContent=`${filtered.length} product${filtered.length!==1?'s':''} found`;
+  renderFSidebar();
+  renderMChips();
+}
+function renderFSidebar(){
+  const cats=['All',...new Set(products.map(p=>p.category))];
+  const brands=['All',...new Set(products.map(p=>p.brand))];
+  const fc=document.getElementById('fCats');
+  const fb=document.getElementById('fBrands');
+  if(fc) fc.innerHTML=cats.map(c=>`<label class="fo"><input type="radio" name="fcat" value="${c}" ${activeF.cat===c?'checked':''} onchange="activeF.cat='${c}';applyF()"/> ${c}</label>`).join('');
+  if(fb) fb.innerHTML=brands.map(b=>`<label class="fo"><input type="radio" name="fbrand" value="${b}" ${activeF.brand===b?'checked':''} onchange="activeF.brand='${b}';applyF()"/> ${b}</label>`).join('');
+}
+function renderMChips(){
+  const cats=['All',...new Set(products.map(p=>p.category))];
+  const el=document.getElementById('mChips');
+  if(el) el.innerHTML=cats.map(c=>`<button style="background:${c===activeF.cat?'var(--rose)':'#fff'};color:${c===activeF.cat?'#fff':'var(--dark)'};border:1.5px solid ${c===activeF.cat?'var(--rose)':'var(--border)'};border-radius:50px;padding:.35rem 1rem;font-size:.78rem;cursor:pointer;transition:.2s" onclick="activeF.cat='${c}';applyF()">${c}</button>`).join('');
+}
+function applyPrice(){
+  activeF.minP=parseFloat(document.getElementById('minP').value)||0;
+  activeF.maxP=parseFloat(document.getElementById('maxP').value)||Infinity;
+  applyF();
+}
+function clearF(){
+  activeF={cat:'All',brand:'All',minP:0,maxP:Infinity,search:'',sort:''};
+  const si=document.getElementById('searchInp'); if(si) si.value='';
+  const ss=document.getElementById('sortSel');   if(ss) ss.value='';
+  const r4=document.getElementById('r4'); if(r4) r4.checked=false;
+  const r3=document.getElementById('r3'); if(r3) r3.checked=false;
+  const mn=document.getElementById('minP'); if(mn) mn.value='';
+  const mx=document.getElementById('maxP'); if(mx) mx.value='';
+  document.getElementById('shopTitle').textContent='All Products';
+  applyF();
+}
+function liveSearch(val){
+  activeF.search=val.trim();
+  applyF();
+  if(val && !document.getElementById('page-shop').classList.contains('active')) showPage('shop');
+  document.getElementById('shopTitle').textContent = val ? `Results for "${val}"` : 'All Products';
+}
+
+/* ───── PRODUCT DETAIL ───── */
+function openDetail(id){
+  prevPage=document.querySelector('.page.active')?.id?.replace('page-','')||'home';
+  const p=products.find(x=>x.id===id); if(!p) return;
+  const inW=wishlist.includes(p.id);
+  const d=disc(p.price,p.oldPrice||p.price);
+  document.getElementById('detailContent').innerHTML=`
+    <div class="col-md-5">
+      <div class="det-img">
+        <img src="${p.imageUrl}" alt="${p.name}" onerror="this.src='https://via.placeholder.com/500x500/fdeef3/d4547a?text=${encodeURIComponent(p.name)}'"/>
+      </div>
+    </div>
+    <div class="col-md-7">
+      <span style="display:inline-block;background:var(--rose-l);color:var(--rose);font-size:.68rem;padding:4px 12px;border-radius:50px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:.8rem">${p.category}</span>
+      <h2 style="font-size:2rem;margin-bottom:.4rem">${p.name}</h2>
+      <div style="font-size:.75rem;color:var(--gold);font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.6rem">${p.brand}</div>
+      <div class="d-flex align-items-center gap-2 mb-3">
+        <span style="color:#f0a500;font-size:1rem">${strs(p.rating)}</span>
+        <span style="font-size:.83rem;color:var(--muted)">${p.rating} · ${p.reviewCount} reviews</span>
+      </div>
+      <div class="d-flex align-items-baseline gap-2 mb-4">
+        <span style="font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--rose)">${fmt(p.price)}</span>
+        ${d>0?`<span style="font-size:.95rem;color:var(--muted);text-decoration:line-through">${fmt(p.oldPrice)}</span><span style="background:#e0f7e9;color:var(--success);font-size:.76rem;padding:3px 10px;border-radius:50px;font-weight:700">${d}% OFF</span>`:''}
+      </div>
+      <p style="color:var(--muted);line-height:1.78;font-size:.94rem;margin-bottom:1.5rem">${p.description}</p>
+      <div class="d-flex align-items-center gap-2 mb-4" style="font-size:.84rem">
+        <span style="width:9px;height:9px;border-radius:50%;background:${p.stockQuantity>10?'var(--success)':p.stockQuantity>0?'var(--warning)':'#e05050'};display:inline-block"></span>
+        <span style="color:${p.stockQuantity>10?'var(--success)':p.stockQuantity>0?'var(--warning)':'#e05050'};font-weight:600">
+          ${p.stockQuantity>10?'In Stock':p.stockQuantity>0?`Only ${p.stockQuantity} left`:'Out of Stock'}
+        </span>
+      </div>
+      <div class="d-flex gap-3 flex-wrap">
+        <button class="btn-rose" onclick="addCart(${p.id})" ${p.stockQuantity===0?'disabled':''}>
+          <i class="bi bi-bag-plus"></i> Add to Cart
+        </button>
+        <button class="btn-out" id="dwb" onclick="toggleWish(${p.id},this)">
+          ${inW?'❤️ In Wishlist':'🤍 Add to Wishlist'}
+        </button>
+      </div>
+      <div style="margin-top:1.5rem;padding:1rem;background:var(--cream);border-radius:13px;font-size:.8rem;color:var(--muted)">
+        <div class="d-flex gap-3 flex-wrap">
+          <span>✅ Cruelty Free</span>
+          <span>🚚 Free Delivery on ₹799+</span>
+          <span>🔄 Easy 7-day Returns</span>
+          <span>💯 100% Authentic</span>
+        </div>
+      </div>
+    </div>`;
+  const rel=products.filter(x=>x.category===p.category&&x.id!==p.id).slice(0,4);
+  document.getElementById('relGrid').innerHTML=rel.map(PC).join('');
+  showPage('detail');
+}
+function goBack(){ showPage(prevPage); }
+
+/* ───── WISHLIST ───── */
+function toggleWish(id, btn){
+  const idx=wishlist.indexOf(id);
+  const p=products.find(x=>x.id===id);
+  if(idx===-1){
+    wishlist.push(id);
+    if(btn){ btn.innerHTML=btn.id==='dwb'?'❤️ In Wishlist':'❤️'; }
+    toast(`💖 ${p?.name} added to Wishlist!`,'s');
+  } else {
+    wishlist.splice(idx,1);
+    if(btn){ btn.innerHTML=btn.id==='dwb'?'🤍 Add to Wishlist':'🤍'; }
+    toast(`${p?.name} removed from Wishlist`,'w');
+  }
+  localStorage.setItem('ec_wish',JSON.stringify(wishlist));
+  updateBadges();
+  const wb=document.getElementById('wishBody');
+  if(wb && document.getElementById('wishSide').classList.contains('on')) renderWish();
+}
+function openWishlist(){ closeAll(false); renderWish(); document.getElementById('wishSide').classList.add('on'); document.getElementById('ov').classList.add('on'); }
+function renderWish(){
+  const el=document.getElementById('wishBody');
+  if(!wishlist.length){
+    el.innerHTML=`<div class="empty-s"><span class="ei">🤍</span><h6>Wishlist is empty</h6><p style="font-size:.83rem">Tap 🤍 on any product to save it</p></div>`;
+    return;
+  }
+  el.innerHTML=wishlist.map(id=>{
+    const p=products.find(x=>x.id===id); if(!p) return '';
+    return `<div class="ci">
+      <img class="ci-img" src="${p.imageUrl}" alt="${p.name}" onerror="this.src='https://via.placeholder.com/100/fdeef3/d4547a?text=${encodeURIComponent(p.name)}'"/>
+      <div class="flex-grow-1">
+        <div class="ci-name">${p.name}</div>
+        <div class="ci-price">${fmt(p.price)}</div>
+        <div class="qr mt-1">
+          <button class="ac-btn" onclick="addCart(${p.id})"><i class="bi bi-bag-plus"></i>Add to Cart</button>
+          <button class="rm" onclick="toggleWish(${p.id},null)" title="Remove"><i class="bi bi-trash"></i></button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+/* ───── CART ───── */
+function addCart(id){
+  const p=products.find(x=>x.id===id);
+  if(!p||p.stockQuantity===0){ toast('Out of stock 😢','e'); return; }
+
+  // API add (if live)
+  if(apiMode && user){
+    fetch(`${API}/cart/${user.userId}/add`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({productId:id,quantity:1})}).catch(()=>{});
+  }
+
+  const ex=cart.find(i=>i.id===id);
+  if(ex){ if(ex.qty>=p.stockQuantity){toast('Max stock reached','w');return;} ex.qty++; }
+  else cart.push({id,qty:1});
+
+  localStorage.setItem('ec_cart',JSON.stringify(cart));
+  updateBadges();
+  toast(`${p.name} added to cart 🛍️`,'s');
+  // badge pop
+  const b=document.getElementById('cBdg');
+  b.style.transform='scale(1.6)'; setTimeout(()=>b.style.transform='',300);
+}
+function updateBadges(){
+  document.getElementById('cBdg').textContent = cart.reduce((s,i)=>s+i.qty,0)||0;
+  document.getElementById('wBdg').textContent = wishlist.length||0;
+}
+function openCart(){ closeAll(false); renderCart(); document.getElementById('cartSide').classList.add('on'); document.getElementById('ov').classList.add('on'); }
+function renderCart(){
+  const body=document.getElementById('cartBody');
+  const foot=document.getElementById('cartFoot');
+  if(!cart.length){
+    body.innerHTML=`<div class="empty-s"><span class="ei">🛍️</span><h6>Your bag is empty</h6><p style="font-size:.83rem">Add some gorgeous products!</p><button class="btn-rose mt-3" onclick="closeAll();showPage('shop')"><i class="bi bi-bag"></i> Shop Now</button></div>`;
+    foot.innerHTML=''; return;
+  }
+  const sub=cart.reduce((s,i)=>{const p=products.find(x=>x.id===i.id);return s+(p?p.price*i.qty:0);},0);
+  const ship=sub>=799?0:49;
+  body.innerHTML=cart.map(i=>{
+    const p=products.find(x=>x.id===i.id); if(!p) return '';
+    return `<div class="ci">
+      <img class="ci-img" src="${p.imageUrl}" alt="${p.name}" onerror="this.src='https://via.placeholder.com/100/fdeef3/d4547a?text=${encodeURIComponent(p.name)}'"/>
+      <div class="flex-grow-1">
+        <div class="ci-name">${p.name}</div>
+        <div class="ci-price">${fmt(p.price)} <span style="font-size:.72rem;color:var(--muted)">each</span></div>
+        <div class="qr mt-1">
+          <button class="qb" onclick="chQty(${p.id},-1)">−</button>
+          <span class="qv">${i.qty}</span>
+          <button class="qb" onclick="chQty(${p.id},1)">+</button>
+          <span style="font-size:.82rem;color:var(--muted);margin-left:.3rem">= ${fmt(p.price*i.qty)}</span>
+          <button class="rm" onclick="rmCart(${p.id})" title="Remove"><i class="bi bi-trash"></i></button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  foot.innerHTML=`
+    <div class="csm">
+      <div class="sr"><span>Subtotal (${cart.reduce((s,i)=>s+i.qty,0)} items)</span><span>${fmt(sub)}</span></div>
+      <div class="sr"><span>Delivery</span><span>${ship===0?'<span style="color:var(--success)">FREE 🎉</span>':fmt(ship)}</span></div>
+      ${ship>0?`<div style="font-size:.73rem;color:var(--muted);margin-top:.15rem">Add ${fmt(799-sub)} more for free delivery</div>`:''}
+      <div class="sr tot"><span>Total</span><span class="v">${fmt(sub+ship)}</span></div>
+    </div>
+    <button class="ck-btn" onclick="openCO()"><i class="bi bi-lock-fill"></i> Secure Checkout — ${fmt(sub+ship)}</button>
+    <button class="btn-out w-100 mt-2" style="font-size:.78rem" onclick="if(confirm('Clear cart?')){clearCart()}">Clear Cart</button>`;
+}
+function chQty(id,d){
+  const p=products.find(x=>x.id===id);
+  const item=cart.find(i=>i.id===id); if(!item||!p) return;
+  item.qty+=d;
+  if(item.qty<=0) cart=cart.filter(i=>i.id!==id);
+  else if(item.qty>p.stockQuantity){item.qty=p.stockQuantity;toast('Max stock reached','w');}
+  localStorage.setItem('ec_cart',JSON.stringify(cart));
+  updateBadges(); renderCart();
+}
+function rmCart(id){
+  cart=cart.filter(i=>i.id!==id);
+  localStorage.setItem('ec_cart',JSON.stringify(cart));
+  updateBadges(); renderCart();
+  toast('Item removed','w');
+}
+function clearCart(){
+  cart=[]; localStorage.setItem('ec_cart',JSON.stringify(cart));
+  updateBadges(); renderCart();
+}
+
+/* ───── CHECKOUT ───── */
+function openCO(){
+  if(!user){ closeAll(); toast('Please login to checkout 🔐','e'); setTimeout(openAuth,500); return; }
+  if(!cart.length){ toast('Cart is empty!','e'); return; }
+  closeAll();
+  // prefill from user
+  setTimeout(()=>{
+    if(user.name)  document.getElementById('sn').value=user.name;
+    if(user.phone) document.getElementById('sp').value=user.phone;
+  },150);
+  const sub=cart.reduce((s,i)=>{const p=products.find(x=>x.id===i.id);return s+(p?p.price*i.qty:0);},0);
+  document.getElementById('coSub').textContent=fmt(sub);
+  document.getElementById('coTot').textContent=fmt(sub);
+  document.getElementById('coItems').innerHTML=cart.map(i=>{
+    const p=products.find(x=>x.id===i.id); if(!p) return '';
+    return `<div class="d-flex justify-content-between align-items-center mb-2" style="font-size:.83rem">
+      <div class="d-flex align-items-center gap-2">
+        <img src="${p.imageUrl}" style="width:34px;height:34px;border-radius:7px;object-fit:cover" onerror="this.style.display='none'"/>
+        <span>${p.name} <span style="color:var(--muted)">×${i.qty}</span></span>
+      </div>
+      <span style="font-weight:600">${fmt(p.price*i.qty)}</span>
+    </div>`;
+  }).join('');
+  new bootstrap.Modal(document.getElementById('coModal')).show();
+}
+function updPayBtn(){
+  const m=document.querySelector('input[name="pay"]:checked');
+  if(!m) return;
+  const sub=cart.reduce((s,i)=>{const p=products.find(x=>x.id===i.id);return s+(p?p.price*i.qty:0);},0);
+  document.getElementById('placeBtn').innerHTML=`<i class="bi bi-check2-circle"></i> Place Order — ${m.value.replace(/_/g,' ')} · ${fmt(sub)}`;
+}
+async function placeOrder(){
+  const n=document.getElementById('sn').value.trim();
+  const ph=document.getElementById('sp').value.trim();
+  const a=document.getElementById('sa').value.trim();
+  const c=document.getElementById('sc').value.trim();
+  const k=document.getElementById('sk').value.trim();
+  let ok=true;
+  ok=v('sn',n.length>=2,'sn-e')&&ok;
+  ok=v('sp',/^\d{10}$/.test(ph),'sp-e')&&ok;
+  ok=v('sa',a.length>=5,'sa-e')&&ok;
+  ok=v('sc',c.length>=2,'sc-e')&&ok;
+  ok=v('sk',/^\d{6}$/.test(k),'sk-e')&&ok;
+  if(!ok){ toast('Please fix the errors above','e'); return; }
+
+  const pay=document.querySelector('input[name="pay"]:checked')?.value||'CASH_ON_DELIVERY';
+  const sub=cart.reduce((s,i)=>{const p=products.find(x=>x.id===i.id);return s+(p?p.price*i.qty:0);},0);
+  const trkId='EC'+Date.now();
+  const del=new Date(Date.now()+5*864e5).toLocaleDateString('en-IN',{day:'2-digit',month:'long',year:'numeric'});
+
+  // Try API
+  if(apiMode && user){
+    try{
+      await fetch(`${API}/orders/${user.userId}/place`,{
+        method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({paymentMethod:pay,shippingName:n,shippingPhone:ph,shippingAddress:a,shippingCity:c,shippingPincode:k})
+      });
+    } catch{}
+  }
+
+  // Save locally
+  const ord={id:Date.now(),trkId,items:cart.map(i=>{const p=products.find(x=>x.id===i.id);return{pid:i.id,name:p.name,img:p.imageUrl,price:p.price,qty:i.qty};}),
+    status:'CONFIRMED',pay,sub,total:sub,addr:{n,ph,a,c,k},date:new Date().toISOString(),del};
+  orders.unshift(ord);
+  localStorage.setItem('ec_orders',JSON.stringify(orders));
+  cart=[]; localStorage.setItem('ec_cart',JSON.stringify(cart));
+  updateBadges();
+
+  bootstrap.Modal.getInstance(document.getElementById('coModal')).hide();
+  document.getElementById('trkId').textContent=trkId;
+  document.getElementById('dlvDate').textContent=del;
+  setTimeout(()=>new bootstrap.Modal(document.getElementById('okModal')).show(),400);
+}
+function gotoOrders(){ bootstrap.Modal.getInstance(document.getElementById('okModal'))?.hide(); setTimeout(()=>showPage('orders'),300); }
+function contShop(){ bootstrap.Modal.getInstance(document.getElementById('okModal'))?.hide(); showPage('shop'); }
+
+/* ───── ORDERS ───── */
+function renderOrders(){
+  const el=document.getElementById('ordersList');
+  if(!user){
+    el.innerHTML=`<div class="empty-s text-center py-5"><div style="font-size:3rem;margin-bottom:.9rem">🔐</div><h5>Please login to view your orders</h5><button class="btn-rose mt-3" onclick="openAuth()"><i class="bi bi-person-circle"></i> Login</button></div>`;
+    return;
+  }
+  if(!orders.length){
+    el.innerHTML=`<div class="empty-s text-center py-5"><div style="font-size:3rem;margin-bottom:.9rem">📦</div><h5 style="font-family:'Playfair Display',serif">No orders yet</h5><p style="color:var(--muted)">Start shopping to see your orders here</p><button class="btn-rose mt-3" onclick="showPage('shop')"><i class="bi bi-bag"></i> Shop Now</button></div>`;
+    return;
+  }
+  el.innerHTML=orders.map(o=>`
+    <div style="background:#fff;border:1.5px solid var(--border);border-radius:18px;padding:1.35rem;margin-bottom:1rem;transition:.2s" onmouseover="this.style.borderColor='var(--rose)'" onmouseout="this.style.borderColor='var(--border)'">
+      <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+        <div>
+          <div style="font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)">Order ID</div>
+          <div style="font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700">#${o.trkId}</div>
+          <div style="font-size:.78rem;color:var(--muted)">${fmtDate(o.date)}</div>
+        </div>
+        <div class="text-end">
+          <span class="st-pill st-${o.status}">${o.status}</span>
+          <div style="font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;color:var(--rose);margin-top:.25rem">${fmt(o.total)}</div>
+        </div>
+      </div>
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        ${o.items.map(i=>`
+          <div style="display:flex;align-items:center;gap:.5rem;background:var(--cream);padding:.45rem .75rem;border-radius:10px">
+            <img src="${i.img}" style="width:46px;height:46px;border-radius:9px;object-fit:cover" onerror="this.style.display='none'"/>
+            <div style="font-size:.8rem"><div style="font-weight:500">${i.name}</div><div style="color:var(--muted)">Qty: ${i.qty} · ${fmt(i.price)}</div></div>
+          </div>`).join('')}
+      </div>
+      <div style="border-top:1px solid var(--border);padding-top:.7rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4rem;font-size:.8rem;color:var(--muted)">
+        <span>📍 ${o.addr.n}, ${o.addr.c} - ${o.addr.k}</span>
+        <span>💳 ${o.pay?.replace(/_/g,' ')}</span>
+        <span>🚚 Expected: ${o.del}</span>
+      </div>
+    </div>`).join('');
+}
+
+/* ───── AUTH ───── */
+function openAuth(){
+  if(user){
+    if(confirm(`Logged in as ${user.name}\n\nLog out?`)){
+      user=null; localStorage.removeItem('ec_user');
+      updUserBtn(); toast('Logged out','w');
+    }
+    return;
+  }
+  new bootstrap.Modal(document.getElementById('authModal')).show();
+}
+function switchTab(t){
+  document.getElementById('fl').style.display  = t==='l'?'block':'none';
+  document.getElementById('fr').style.display  = t==='r'?'block':'none';
+  document.getElementById('tl').classList.toggle('active',t==='l');
+  document.getElementById('tr').classList.toggle('active',t==='r');
+}
+function togglePwd(fid,eid){
+  const f=document.getElementById(fid);
+  const e=document.getElementById(eid);
+  f.type=f.type==='password'?'text':'password';
+  e.className=f.type==='text'?'bi bi-eye-slash':'bi bi-eye';
+  e.style.cssText='position:absolute;right:12px;top:50%;transform:translateY(-50%);cursor:pointer;color:var(--muted)';
+}
+async function doLogin(){
+  const email=document.getElementById('le').value.trim();
+  const pass=document.getElementById('lp').value;
+  let ok=true;
+  ok=v('le',/\S+@\S+\.\S+/.test(email),'le-e')&&ok;
+  ok=v('lp',pass.length>=3,'lp-e')&&ok;
+  if(!ok) return;
+
+  const btn=document.getElementById('loginBtn');
+  btn.disabled=true; btn.innerHTML='<i class="bi bi-hourglass-split"></i> Logging in…';
+
+  // Try API
+  if(apiMode){
+    try{
+      const r=await fetch(`${API}/auth/login`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password:pass})});
+      const d=await r.json();
+      if(!r.ok) throw new Error(d.message||'Invalid credentials');
+      user=d; localStorage.setItem('ec_user',JSON.stringify(user));
+      bootstrap.Modal.getInstance(document.getElementById('authModal')).hide();
+      updUserBtn(); toast(`Welcome back, ${user.name}! 💋`,'s');
+      btn.disabled=false; btn.innerHTML='<i class="bi bi-box-arrow-in-right"></i> Login';
+      return;
+    } catch(e){ toast(e.message||'Login failed','e'); }
+  }
+
+  // Local fallback
+  const users=JSON.parse(localStorage.getItem('ec_users')||'[]');
+  const found=users.find(u=>u.email===email&&u.pass===pass);
+  if(found){ user={...found}; }
+  else {
+    // Demo: allow any valid format login
+    user={userId:1,name:email.split('@')[0].replace(/[._]/g,' ').replace(/\b\w/g,c=>c.toUpperCase()),email,phone:''};
+  }
+  localStorage.setItem('ec_user',JSON.stringify(user));
+  bootstrap.Modal.getInstance(document.getElementById('authModal')).hide();
+  updUserBtn(); toast(`Welcome, ${user.name}! 💋`,'s');
+  btn.disabled=false; btn.innerHTML='<i class="bi bi-box-arrow-in-right"></i> Login';
+}
+async function doRegister(){
+  const n=document.getElementById('rn').value.trim();
+  const e=document.getElementById('re').value.trim();
+  const ph=document.getElementById('rph').value.trim();
+  const p=document.getElementById('rp').value;
+  let ok=true;
+  ok=v('rn',n.length>=2,'rn-e')&&ok;
+  ok=v('re',/\S+@\S+\.\S+/.test(e),'re-e')&&ok;
+  ok=v('rph',/^\d{10}$/.test(ph),'rph-e')&&ok;
+  ok=v('rp',p.length>=6,'rp-e')&&ok;
+  if(!ok) return;
+
+  const btn=document.getElementById('regBtn');
+  btn.disabled=true; btn.innerHTML='<i class="bi bi-hourglass-split"></i> Creating…';
+
+  // Try API
+  if(apiMode){
+    try{
+      const r=await fetch(`${API}/auth/register`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:n,email:e,password:p})});
+      const d=await r.json();
+      if(!r.ok) throw new Error(d.message||'Registration failed');
+      user=d; localStorage.setItem('ec_user',JSON.stringify(user));
+      bootstrap.Modal.getInstance(document.getElementById('authModal')).hide();
+      updUserBtn(); toast(`Welcome to E-Commerce, ${n}! 🎀`,'s');
+      btn.disabled=false; btn.innerHTML='<i class="bi bi-person-plus"></i> Create Account';
+      return;
+    } catch(err){ toast(err.message||'Registration failed','e'); }
+  }
+
+  // Local fallback
+  const users=JSON.parse(localStorage.getItem('ec_users')||'[]');
+  if(users.find(u=>u.email===e)){ toast('Email already registered!','e'); btn.disabled=false; btn.innerHTML='<i class="bi bi-person-plus"></i> Create Account'; return; }
+  users.push({userId:Date.now(),name:n,email:e,phone:ph,pass:p});
+  localStorage.setItem('ec_users',JSON.stringify(users));
+  user={userId:Date.now(),name:n,email:e,phone:ph};
+  localStorage.setItem('ec_user',JSON.stringify(user));
+  bootstrap.Modal.getInstance(document.getElementById('authModal')).hide();
+  updUserBtn(); toast(`Welcome, ${n}! 🎀`,'s');
+  btn.disabled=false; btn.innerHTML='<i class="bi bi-person-plus"></i> Create Account';
+}
+function updUserBtn(){
+  const ic=document.getElementById('uIcon');
+  const btn=document.getElementById('userBtn');
+  if(user){ ic.className='bi bi-person-check-fill'; ic.style.color='var(--rose)'; btn.title=`${user.name} · Click to logout`; }
+  else { ic.className='bi bi-person-circle'; ic.style.color=''; btn.title='Login / Register'; }
+}
+
+/* ───── PAGES ───── */
+function showPage(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+name)?.classList.add('active');
+  ['home','shop','orders'].forEach(n=>{
+    document.getElementById('np-'+n)?.classList.toggle('active',n===name);
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(name==='orders') renderOrders();
+  if(name==='shop'){ applyF(); }
+  closeAll(false);
+}
+function closeAll(hideOv=true){
+  document.getElementById('cartSide').classList.remove('on');
+  document.getElementById('wishSide').classList.remove('on');
+  if(hideOv) document.getElementById('ov').classList.remove('on');
+}
+
+/* ───── TOAST ───── */
+function toast(msg,type='s'){
+  const tw=document.getElementById('tw');
+  const t=document.createElement('div');
+  const ic={s:'check-circle-fill',e:'x-circle-fill',w:'exclamation-triangle-fill'};
+  t.className=`gmt ${type}`;
+  t.innerHTML=`<i class="bi bi-${ic[type]||'info-circle'}"></i><span>${msg}</span>`;
+  tw.appendChild(t);
+  setTimeout(()=>{ t.style.animation='tIn .3s ease reverse'; setTimeout(()=>t.remove(),280); },3200);
+}
+
+/* ───── MISC ───── */
+function subscribe(){
+  const v=document.getElementById('nlEmail').value.trim();
+  if(!v||!/\S+@\S+\.\S+/.test(v)){ toast('Enter a valid email','e'); return; }
+  document.getElementById('nlEmail').value='';
+  toast('Subscribed! 💌 Thank you!','s');
+}
+
+/* ───── INIT ───── */
+updateBadges();
+updUserBtn();
+pingAPI(); // fetch products (API or demo)
+</script>
+</body>
+</html>
